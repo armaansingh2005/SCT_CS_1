@@ -1,0 +1,245 @@
+:root{
+    --bg1:#0f172a;
+    --bg2:#1e293b;
+    --card:rgba(255,255,255,.08);
+    --text:#ffffff;
+    --accent:#00e5ff;
+}
+
+.light{
+    --bg1:#4facfe;
+    --bg2:#00f2fe;
+    --card:rgba(255,255,255,.2);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:
+    linear-gradient(
+    135deg,
+    var(--bg1),
+    var(--bg2)
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    transition:.4s;
+}
+
+.container{
+    width:100%;
+    max-width:1000px;
+}
+
+.card{
+    background:var(--card);
+    backdrop-filter:blur(18px);
+    border-radius:25px;
+    padding:30px;
+    box-shadow:0 0 40px rgba(0,229,255,.2);
+    animation:fadeIn .8s ease;
+}
+
+h1{
+    color:var(--accent);
+    text-align:center;
+}
+
+.subtitle{
+    text-align:center;
+    color:white;
+    margin:15px 0 25px;
+}
+
+textarea{
+    width:100%;
+    height:150px;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    resize:none;
+    font-size:16px;
+}
+
+.controls{
+    margin-top:20px;
+}
+
+label{
+    color:white;
+    display:block;
+    margin-bottom:10px;
+}
+
+input[type="range"]{
+    width:100%;
+}
+
+#shiftValue{
+    color:white;
+    font-size:20px;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+    margin-top:20px;
+}
+
+button{
+    flex:1;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+#encryptBtn{
+    background:#00c853;
+    color:white;
+}
+
+#decryptBtn{
+    background:#ff5722;
+    color:white;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    margin-top:25px;
+}
+
+.stat{
+    background:rgba(255,255,255,.1);
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    color:white;
+}
+
+.output-section{
+    margin-top:25px;
+}
+
+.output-section h2,
+.visualizer h2,
+.history h2{
+    color:white;
+    margin-bottom:10px;
+}
+
+#output{
+    min-height:120px;
+    background:rgba(255,255,255,.12);
+    border-radius:15px;
+    padding:15px;
+    color:white;
+    word-break:break-word;
+}
+
+#copyBtn{
+    margin-top:10px;
+    width:100%;
+    background:#2196f3;
+    color:white;
+}
+
+.visualizer{
+    margin-top:25px;
+}
+
+#animationArea{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    min-height:80px;
+}
+
+.transform{
+    padding:10px;
+    background:rgba(255,255,255,.12);
+    color:white;
+    border-radius:10px;
+    animation:pop .5s ease;
+}
+
+.history{
+    margin-top:25px;
+}
+
+.history ul{
+    list-style:none;
+    max-height:200px;
+    overflow:auto;
+}
+
+.history li{
+    background:rgba(255,255,255,.12);
+    color:white;
+    padding:10px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.theme-toggle{
+    position:fixed;
+    top:20px;
+    right:20px;
+}
+
+.theme-toggle button{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes pop{
+    from{
+        opacity:0;
+        transform:scale(.5);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+@media(max-width:768px){
+
+    .buttons{
+        flex-direction:column;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+}
